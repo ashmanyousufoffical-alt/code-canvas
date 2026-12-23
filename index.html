@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Canvas</title>
+<meta name="description" content="Describe your idea and get a ready website you can preview, edit and download.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="logo" href="#top">&lt;/&gt; Code<span>Canvas</span></a>
+  <nav>
+    <a href="#builder" data-i="navBuild">Builder</a>
+    <a href="#how" data-i="navHow">How it works</a>
+    <a href="#faq">FAQs</a>
+  </nav>
+  <div class="tools">
+    <button id="lang" class="chip" type="button">Roman Urdu</button>
+    <button id="theme" class="chip" type="button" aria-label="Change theme">☀️</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero reveal">
+    <p class="badge" data-i="badge">✨ AI website builder</p>
+    <h1><span data-i="h1a">Turn your idea into a</span> <em data-i="h1b">living website</em></h1>
+    <p class="lead" data-i="lead">Describe what you want. Preview it, edit it and download the ZIP.</p>
+    <a class="btn" href="#builder" data-i="start">Start building →</a>
+    <p class="typing"><span id="typed"></span></p>
+  </section>
+
+  <section id="builder" class="card reveal">
+    <h2 data-i="buildTitle">Tell us your idea</h2>
+    <textarea id="idea" maxlength="1500" data-ph="ideaPh"></textarea>
+    <div class="row">
+      <button id="generate" class="btn" type="button" data-i="generate">Generate website</button>
+      <span id="status" role="status"></span>
+    </div>
+
+    <div id="workspace" hidden>
+      <div class="row tabs">
+        <button class="chip on" data-tab="preview" type="button" data-i="preview">Preview</button>
+        <button class="chip" data-tab="html" type="button">HTML</button>
+        <button class="chip" data-tab="css" type="button">CSS</button>
+        <button class="chip" data-tab="js" type="button">JS</button>
+        <button id="download" class="btn small" type="button" data-i="download">⬇ Download ZIP</button>
+      </div>
+      <iframe id="frame" title="Website preview" sandbox="allow-scripts allow-forms"></iframe>
+      <textarea id="editor" spellcheck="false" hidden></textarea>
+      <div class="row">
+        <input id="change" maxlength="1500" data-ph="changePh">
+        <button id="refine" class="chip" type="button" data-i="refine">Apply with AI</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="reveal">
+    <h2 data-i="navHow">How it works</h2>
+    <div class="grid">
+      <article class="card"><b>1</b><h3 data-i="s1t">Share your idea</h3><p data-i="s1">Write what your website is about.</p></article>
+      <article class="card"><b>2</b><h3 data-i="s2t">Preview</h3><p data-i="s2">AI builds it and you see it live.</p></article>
+      <article class="card"><b>3</b><h3 data-i="s3t">Edit</h3><p data-i="s3">Change the code yourself or ask the AI.</p></article>
+      <article class="card"><b>4</b><h3 data-i="s4t">Download</h3><p data-i="s4">Get a ZIP and upload it to GitHub.</p></article>
+    </div>
+  </section>
+
+  <section id="faq" class="reveal">
+    <h2>FAQs</h2>
+    <details class="card"><summary data-i="q1">What files do I get?</summary><p data-i="a1">index.html, style.css, script.js and a README.</p></details>
+    <details class="card"><summary data-i="q2">Can I put it on GitHub?</summary><p data-i="a2">Yes. Unzip, upload the files to a repository and turn on GitHub Pages.</p></details>
+    <details class="card"><summary data-i="q3">Do I need to know coding?</summary><p data-i="a3">No. Describe changes in words. Coding helps if you want to edit by hand.</p></details>
+    <details class="card"><summary data-i="q4">Is my idea private?</summary><p data-i="a4">Your text is sent to the Groq AI service to build the site, so do not type passwords or personal details.</p></details>
+    <details class="card"><summary data-i="q5">Why did I get a limit message?</summary><p data-i="a5">The AI has usage limits. Wait a little and try again.</p></details>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Code Canvas · <span data-i="made">Made by Muhammad Ashman Khan</span></footer>
+<script src="zip.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
