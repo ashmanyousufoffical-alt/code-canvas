@@ -47,6 +47,19 @@ $("#year").textContent = new Date().getFullYear();
 /* ---------- Builder ---------- */
 let files = null, tab = "preview";
 
+// Preview ke andar links aur forms page ko bahar na le jayen
+const guard = `<script>
+addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest("a[href]");
+  if (!a) return;
+  e.preventDefault();
+  const h = a.getAttribute("href");
+  if (h === "#") scrollTo({ top: 0, behavior: "smooth" });
+  else if (h[0] === "#") document.getElementById(h.slice(1))?.scrollIntoView({ behavior: "smooth" });
+});
+addEventListener("submit", (e) => e.preventDefault());
+<\/script>`;
+
 function preview() {
   // function replacers: code mein "$" ho to bhi kharab na ho
   const css = `<style>${files.css}</style>`;
@@ -56,6 +69,7 @@ function preview() {
     .replace(/<script[^>]*src=["'](\.\/)?script\.js["'][^>]*>\s*<\/script>/i, "");
   doc = /<\/head>/i.test(doc) ? doc.replace(/<\/head>/i, () => css + "</head>") : css + doc;
   doc = /<\/body>/i.test(doc) ? doc.replace(/<\/body>/i, () => js + "</body>") : doc + js;
+  doc = /<\/body>/i.test(doc) ? doc.replace(/<\/body>/i, () => guard + "</body>") : doc + guard;
   $("#frame").srcdoc = doc;
 }
 
